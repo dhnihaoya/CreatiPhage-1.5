@@ -1,10 +1,18 @@
 # CreatiPhage-1.5
 
-CreatiPhage-1.5 is a 140.27M-parameter autoregressive DNA language model for bacteriophages. It models single nucleotides over contexts up to 131,072 tokens, combining local and global causal attention, Engram sequence memory, block attention residuals, and a SwiGLU feed-forward stack.
+CreatiPhage-1.5 is a 140.27M-parameter autoregressive DNA language model for bacteriophages. It reads one nucleotide per token, with a context window of up to 131,072 tokens.
 
-[Model weights](https://huggingface.co/dinghhhhhhhhhhhhhhh/CreatiPhage-1.5) · [Technical report](paper/CreatiPhage-1.5.pdf)
+[Model weights and card](https://huggingface.co/dinghhhhhhhhhhhhhhh/CreatiPhage-1.5) · [Technical report](paper/CreatiPhage-1.5.pdf) · [Installation](#installation) · [Evaluation](#evaluation)
 
-This repository contains only the CreatiPhage-1.5 base-model interface: model loading, tokenization, generation, likelihood scoring, frozen representations, and checkpoint export.
+![An illustrated phage walks through the history of life and science, ending in a computational biology laboratory.](assets/phage-odyssey.gif)
+
+## Model overview
+
+![A phage DNA prefix enters CreatiPhage-1.5, which predicts the next nucleotide.](assets/next-base.png)
+
+*Figure 1a from the technical report. Gray boxes show the observed prefix and blue marks the next base to predict. Layout and phage artwork adapted from CPDD, as credited in the report.*
+
+The model combines local and global causal attention, Engram sequence memory, block attention residuals and SwiGLU feed-forward layers. This repository provides the base-model interface for checkpoint loading, tokenization, generation, likelihood scoring, frozen representations and export.
 
 ## Installation
 
@@ -76,6 +84,14 @@ print([tensor.shape for tensor in hidden])
 ```
 
 The primary language-model head shares the input embedding weights. The separately trained 64-class three-base auxiliary head is included in the weights but is not used for generation or likelihood scoring.
+
+## Evaluation
+
+![Held-out genome perplexity and five bacterial assay correlations for CreatiPhage-1.5, CreatiPhage-1 and megaDNA.](assets/predictive-benchmarks.png)
+
+*Figure 3a–b from the technical report. Lower perplexity is better in panel a. Panel b shows mean Spearman correlation on five bacterial assays, with whiskers spanning one standard deviation across five folds.*
+
+On the shared 7,500-genome test split, perplexity was **2.9753** for CreatiPhage-1.5, **3.3550** for CreatiPhage-1 and **3.5491** for megaDNA. CreatiPhage-1.5 also had the highest mean correlation on all five assays in panel b. On a separate 62-gene phage λ essentiality panel, CreatiPhage-1 had the highest AUROC for all three perturbation scores. [Full results and protocols](paper/CreatiPhage-1.5.pdf)
 
 ## Tokenization
 
